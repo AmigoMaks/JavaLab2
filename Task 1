@@ -1,0 +1,62 @@
+import java.time.Year;
+
+class Payment {
+private final
+    String lastName;
+    String firstName;
+    double salary;
+    int hireYear;
+    double bonusPercent;
+    double taxPercent;
+    int workedDays;
+    int totalDays;
+
+    private double accruedAmount;
+    private double withheldAmount;
+
+    public Payment(String lastName, String firstName, double salary, int hireYear,
+                   double bonusPercent, double taxPercent, int workedDays, int totalDays) {
+        this.lastName = lastName;
+        this.firstName = firstName;
+        this.salary = salary;
+        this.hireYear = hireYear;
+        this.bonusPercent = bonusPercent;
+        this.taxPercent = taxPercent;
+        this.workedDays = workedDays;
+        this.totalDays = totalDays;
+    }
+
+    public int calculateExperience() {
+        int currentYear = Year.now().getValue();
+        return currentYear - hireYear;
+    }
+
+    public void calculateAccruedAmount() {
+        double base = (salary * workedDays) / totalDays;
+        double bonus = base * (bonusPercent / 100.0);
+        accruedAmount = base + bonus;
+    }
+
+    public void calculateWithheldAmount() {
+        withheldAmount = accruedAmount * (taxPercent / 100.0);
+    }
+
+    public void printInfo() {
+        System.out.println("Worker: " + firstName + " " + lastName);
+        System.out.println("Work experience: " + calculateExperience() + " years");
+        System.out.printf("Accrued summ: %.2f hrn%n", accruedAmount);
+        System.out.printf("Withheld summ: %.2f hrn%n", withheldAmount);
+        System.out.printf("To pay: %.2f hrn%n", (accruedAmount - withheldAmount));
+    }
+}
+
+public class Project60 {
+    public static void main(String[] args) {
+        Payment p = new Payment("Tompson", "John", 15000, 2015,
+                                20, 18, 20, 22);
+        
+        p.calculateAccruedAmount();
+        p.calculateWithheldAmount();
+        p.printInfo();
+    }
+}
