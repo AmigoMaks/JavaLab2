@@ -1,0 +1,37 @@
+public class Project61 {
+    private double side;
+    private double height;
+
+    public Project61(double side, double height) {
+        if (side <= 0 || height <= 0) {
+            throw new IllegalArgumentException("Side and height must be positive");
+        }
+        this.side = side;
+        this.height = height;
+    }
+
+    public double getLateralSquare() {
+        double perimeter = 3 * side;
+        return perimeter * height;
+    }
+
+    public double getVolume() {
+        double baseSquare = (Math.sqrt(3) / 4) * side * side;
+        return baseSquare * height;
+    }
+
+    public double getSide() {
+        return side;
+    }
+
+    public double getHeight() {
+        return height;
+    }
+
+    public static void main(String[] args) {
+        Project61 prism = new Project61(5, 10);
+
+        System.out.println("Lateral square: " + prism.getLateralSquare());
+        System.out.println("Prism volume: " + prism.getVolume());
+    }
+}
