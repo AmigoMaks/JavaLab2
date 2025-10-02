@@ -1,0 +1,70 @@
+import java.util.Scanner;
+
+public class Project62 {
+    private final
+        double real;
+        double imag;
+
+    public Project62(double real, double imag) {
+        this.real = real;
+        this.imag = imag;
+    }
+
+    public Project62 add(Project62 other) {
+        return new Project62(this.real + other.real, this.imag + other.imag);
+    }
+
+    public Project62 subtract(Project62 other) {
+        return new Project62(this.real - other.real, this.imag - other.imag);
+    }
+
+    public Project62 multiply(Project62 other) {
+        double r = this.real * other.real - this.imag * other.imag;
+        double i = this.real * other.imag + this.imag * other.real;
+        return new Project62(r, i);
+    }
+
+    public Project62 divide(Project62 other) {
+        double denominator = other.real * other.real + other.imag * other.imag;
+        if (denominator == 0) {
+            throw new ArithmeticException("division by zero");
+        }
+        double r = (this.real * other.real + this.imag * other.imag) / denominator;
+        double i = (this.imag * other.real - this.real * other.imag) / denominator;
+        return new Project62(r, i);
+    }
+
+    public double module() {
+        return Math.sqrt(real * real + imag * imag);
+    }
+
+    public double argument() {
+        return Math.atan2(imag, real);
+    }
+
+    public static void main(String[] args) {
+        try (Scanner sc = new Scanner(System.in)) {
+
+            System.out.print("Input 4 numbers, Re1 Im1 Re2 Im2: ");
+            double re1 = sc.nextDouble();
+            double im1 = sc.nextDouble();
+
+            double re2 = sc.nextDouble();
+            double im2 = sc.nextDouble();
+
+            Project62 c1 = new Project62(re1, im1);
+            Project62 c2 = new Project62(re2, im2);
+
+            System.out.println("First number: " + c1);
+            System.out.println("Second number: " + c2);
+            System.out.println("Summ: " + c1.add(c2));
+            System.out.println("Difference: " + c1.subtract(c2));
+            System.out.println("Product: " + c1.multiply(c2));
+            System.out.println("Fraction: " + c1.divide(c2));
+            System.out.println("First number module: " + c1.module());
+            System.out.println("First number argument: " + c1.argument());
+            System.out.println("second number module: " + c2.module());
+            System.out.println("second number argument: " + c2.argument());
+        }
+    }
+}
